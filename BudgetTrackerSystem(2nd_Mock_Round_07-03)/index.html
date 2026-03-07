@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-gray-900 p-4">
+
+    <div class="max-w-6xl mx-auto bg-gray-600 shadow-xl rounded-xl p-6">
+
+        <h1 class="text-3xl rounded-xl my-3 bg-gray-400 px-4 py-3 text-white font-bold mb-4 text-center"> Budget Tracker
+            App
+        </h1>
+
+        <!-- Form -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+
+            <input type="date" id="date" class="border  py-3 px-6 rounded-xl">
+            <input type="text" id="description" placeholder="Title" class="border  py-3 px-6 rounded-xl">
+            <input type="number" id="amount" placeholder="Amount" class="border py-3 px-6 rounded-xl">
+            <select id="sortOption" class="border  py-3 px-6 rounded-xl">
+                <option value="">Sort By</option>
+                <option value="date">Date</option>
+                <option value="amount">Amount</option>
+            </select>
+            <button onclick="addExpense()" class="bg-blue-500 text-white rounded-xl hover:bg-blue-600 px-6 py-3">
+                Add Expense
+            </button>
+            <h2 class="text-lg font-semibold py-3 px-6 bg-white  rounded-xl">Total Expenses: ₹ <span
+                    id="total">0.00</span></h2>
+        </div>
+
+        <!-- table data -->
+        <div class="overflow-x-auto">
+            <table class="w-full border  text-sm">
+                <thead class="bg-gray-200 rounded-xl">
+                    <tr>
+                        <th class="border p-2">Date</th>
+                        <th class="border p-2">Description</th>
+                        <th class="border p-2">Amount</th>
+                        <th class="border p-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="expenseTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-4 flex gap-3">
+            <button onclick="resetAll()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                Reset
+            </button>
+
+            <button onclick="printData()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                Print Data
+            </button>
+        </div>
+
+
+    </div>
+
+    <script src="./js/script.js">
+    </script>
+
+</body>
+
+</html>
